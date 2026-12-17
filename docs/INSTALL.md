@@ -121,7 +121,7 @@ sudo dnf install packaging/rpm/build/python-pysubs2/RPMS/noarch/python3-pysubs2-
 the application RPM without the pysubs2 one fails with `nothing provides python3dist(pysubs2) >= 1.8`.
 RPMs are built per Fedora release (an RPM built on 45 does not install on 44). The packages are unsigned.
 
-Uninstall: `sudo dnf remove subtitle-advanced-tool` (user data: see [Uninstall](#uninstall) above).
+Uninstall: `sudo dnf remove subtitle-advanced-tool` (user data: see [Uninstall](#uninstall) above). The companion `python3-pysubs2` stays installed; if no other program needs it, remove it too with `sudo dnf remove python3-pysubs2`.
 
 ## From source
 

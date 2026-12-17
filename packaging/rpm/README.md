@@ -33,6 +33,7 @@ subtitle-advanced-tool/SRPMS/subtitle-advanced-tool-2.0.0-1.<dist>.src.rpm
 sudo dnf install packaging/rpm/build/python-pysubs2/RPMS/noarch/python3-pysubs2-*.noarch.rpm \
                  packaging/rpm/build/subtitle-advanced-tool/RPMS/noarch/subtitle-advanced-tool-*.noarch.rpm
 sudo dnf remove subtitle-advanced-tool
+sudo dnf remove python3-pysubs2     # optional: only if no other program needs it
 ```
 
 `dnf` pulls `python3-pyside6`, `ffmpeg-free` and `mkvtoolnix` from the Fedora repositories. The RPM is
