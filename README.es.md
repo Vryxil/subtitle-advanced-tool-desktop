@@ -32,7 +32,7 @@ temporales se eliminan siempre. Carpeta de salida por defecto: `~/Subtitle-Advan
 ## Instalación (Arch Linux)
 ```bash
 yay -S python-pysubs2            # solo está en el AUR
-git clone <repositorio> && cd subtitle-advanced-tool-desktop
+git clone https://github.com/Vryxil/subtitle-advanced-tool-desktop.git && cd subtitle-advanced-tool-desktop
 ./packaging/arch/build.sh        # genera el paquete y ejecuta makepkg -sfi
 ```
 Dependencias: `python`, `pyside6`, `ffmpeg`, `mkvtoolnix-cli`, `python-pysubs2` (AUR). Comprobación:
