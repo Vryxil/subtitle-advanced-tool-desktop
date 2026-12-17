@@ -103,7 +103,7 @@ sudo dnf install packaging/rpm/build/python-pysubs2/RPMS/noarch/python3-pysubs2-
                  packaging/rpm/build/subtitle-advanced-tool/RPMS/noarch/subtitle-advanced-tool-*.noarch.rpm
 ```
 
-Para desinstalar: `sudo dnf remove subtitle-advanced-tool`. Los RPM se construyen por cada versión de Fedora. RHEL, Rocky Linux, AlmaLinux y openSUSE **no** se probaron. Detalles: [packaging/rpm/README.md](packaging/rpm/README.md).
+Para desinstalar: `sudo dnf remove subtitle-advanced-tool`. El paquete complementario `python3-pysubs2` queda instalado; si ningún otro programa lo necesita, también podés quitarlo con `sudo dnf remove python3-pysubs2`. Los RPM se construyen por cada versión de Fedora. RHEL, Rocky Linux, AlmaLinux y openSUSE **no** se probaron. Detalles: [packaging/rpm/README.md](packaging/rpm/README.md).
 
 ### Desde el código fuente
 
