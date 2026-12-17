@@ -43,7 +43,9 @@ use the real-Qt smoke test instead.
 Packaging was exercised in **clean root filesystems of each target distribution** (an Ubuntu 26.04
 and a Debian 13 root created with `debootstrap`, and the official Fedora 44 and 45 container base images
 unpacked into a chroot), always with the distribution's real PySide6, pysubs2, ffmpeg and mkvmerge. The
-sandbox is a chroot on an Ubuntu 24.04 host: it has no systemd, no display and no desktop environment.
+sandbox is a chroot on an Ubuntu 24.04 host: it has no systemd, no display and no desktop environment, so
+the "starts" checks in the table below are headless. The graphical check made afterwards is described in
+[Graphical check on Debian 13 and Fedora 45](#graphical-check-on-debian-13-and-fedora-45).
 
 | Check | Ubuntu 26.04 | Debian 13 | Fedora 45 | Fedora 44 |
 |---|---|---|---|---|
@@ -81,9 +83,11 @@ Also checked:
 
 **Not verified**
 
-* A real desktop session: no X11/Wayland run, no click-through of the GUI, no check that the application menu
-  entry and icon show up in GNOME/KDE. The `.desktop` file passes `desktop-file-validate` (one hint:
-  more than one main category in `Categories`, pre-existing) but was not seen in a menu.
+* The desktop integration: that the application-menu entry and icon show up in GNOME/KDE. The `.desktop` file
+  passes `desktop-file-validate` (one hint: more than one main category in `Categories`, pre-existing) but
+  was not seen in a menu.
+* A full manual walk through the application's features in the real GUI (the check above covers that the
+  window opens), and the GUI on Ubuntu 26.04 and Fedora 44.
 * **Arch Linux was not rebuilt**: no Arch environment was available. `packaging/arch/` is unchanged
   (byte for byte), but a `makepkg` run after this change still needs to be done by hand.
 * Other releases (Ubuntu 25.04/25.10/24.04, Debian 12, Fedora ≤ 43 or ≥ 46), `aarch64`, RHEL / Rocky
@@ -91,3 +95,10 @@ Also checked:
 * Package signatures (the packages are unsigned) and installation via a package repository.
 * The pysubs2 companion SHA-256 was checked against the digest PyPI publishes, not against an independent
   second source.
+
+## Graphical check on Debian 13 and Fedora 45
+
+After PR #1 was merged, the package was also tried on a real display inside **Distrobox** containers of
+**Debian 13** and **Fedora 45**: the package was built and installed, `subtitle-advanced-tool` was run, and
+the application's graphical window opened correctly. This is the only check of the real GUI; the Ubuntu 26.04
+and Fedora 44 "starts" results above remain headless (`QT_QPA_PLATFORM=offscreen`).
