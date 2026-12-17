@@ -1,3 +1,9 @@
+## 🌐 Official Website
+
+Try Subtitle Advanced Tool directly in your browser:
+
+🔗 **[Open Subtitle Advanced Tool](https://subtitle-advanced-tool.netlify.app/)**
+
 # Subtitle Advanced Tool — Desktop
 
 A modern **Qt 6 / PySide6 desktop application for Arch Linux**, focused on **anime subtitles and fansub cleanup workflows**. It helps anime fans and fansubbers extract subtitle tracks from MKV releases, clean and standardize ASS/SSA styling, and process subtitle batches consistently. It also supports SRT and VTT files for conversion and cleanup.
