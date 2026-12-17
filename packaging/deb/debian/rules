@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+# Debian rules for subtitle-advanced-tool (pure Python, built with pybuild + pyproject).
+
+export PYBUILD_NAME=subtitle-advanced-tool
+export DH_VERBOSE ?= 0
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+# The desktop launcher and the icon are not part of the Python wheel: install them here.
+# (The wheel installs the `subtitle-advanced-tool` script into /usr/bin by itself.)
+override_dh_auto_install:
+	dh_auto_install
+	install -Dm644 packaging/subtitle-advanced-tool.desktop \
+		debian/subtitle-advanced-tool/usr/share/applications/subtitle-advanced-tool.desktop
+	install -Dm644 src/subtitle_advanced_tool/resources/icons/subtitle-advanced-tool.svg \
+		debian/subtitle-advanced-tool/usr/share/icons/hicolor/scalable/apps/subtitle-advanced-tool.svg
+
+# No automated tests at package build time (same policy as the Arch PKGBUILD): the suite is run
+# by hand, see docs/TESTING.md. The GUI tests need a display or QT_QPA_PLATFORM=offscreen.
+override_dh_auto_test:
