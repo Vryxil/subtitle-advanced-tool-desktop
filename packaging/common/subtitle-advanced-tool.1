@@ -1,0 +1,61 @@
+.TH SUBTITLE-ADVANCED-TOOL 1 "December 2026" "subtitle-advanced-tool 2.0.0" "User Commands"
+.SH NAME
+subtitle-advanced-tool \- desktop tool to extract, convert and clean subtitles
+.SH SYNOPSIS
+.B subtitle-advanced-tool
+[\fB\-\-lang\fR \fIes\fR|\fIen\fR]
+[\fIFILE\fR...]
+.br
+.B subtitle-advanced-tool
+\fB\-\-check\-deps\fR
+.br
+.B subtitle-advanced-tool
+\fB\-\-version\fR
+.SH DESCRIPTION
+.B Subtitle Advanced Tool
+is a Qt 6 (PySide6) graphical application to extract subtitle tracks from MKV files,
+convert SRT, VTT and SSA files to ASS, and clean and standardize ASS/SSA subtitles,
+with batch processing, a job queue and saved profiles.
+Original files are never modified, moved or deleted; results are always written as new files.
+.PP
+MKV and subtitle files given on the command line are opened in the batch page.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show the command-line help and exit.
+.TP
+.B \-\-version
+Print the program name and version and exit.
+.TP
+.B \-\-check\-deps
+Print the status of every external requirement (ffmpeg, mkvmerge, pysubs2) and exit.
+The exit status is 1 when something is missing, 0 otherwise.
+.TP
+\fB\-\-lang\fR \fIes\fR|\fIen\fR
+Force the interface language for this run (Spanish or English).
+.SH FILES
+.TP
+.I ~/.config/subtitle\-advanced\-tool/settings.json
+User settings.
+.TP
+.I ~/.config/subtitle\-advanced\-tool/profiles.json
+Saved processing profiles.
+.TP
+.I ~/.local/state/subtitle\-advanced\-tool/subtitle\-advanced\-tool.log
+Log file.
+.TP
+.I ~/Subtitle\-Advanced\-Tool
+Default output folder.
+.PP
+The configuration and state locations follow
+.B XDG_CONFIG_HOME
+and
+.BR XDG_STATE_HOME
+when they are set to absolute paths.
+.SH SEE ALSO
+.BR ffmpeg (1),
+.BR mkvmerge (1)
+.PP
+Project page: https://github.com/Vryxil/subtitle-advanced-tool-desktop
+.SH LICENSE
+MIT

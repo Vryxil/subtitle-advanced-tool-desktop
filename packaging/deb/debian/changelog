@@ -1,0 +1,7 @@
+subtitle-advanced-tool (2.0.0-1) unstable; urgency=medium
+
+  * Initial Debian/Ubuntu packaging of Subtitle Advanced Tool 2.0.0
+    (pure Python, built with pybuild from pyproject.toml).
+  * Installs the application, the .desktop launcher and the SVG icon.
+
+ -- Vryxil <vryxil@users.noreply.github.com>  Thu, 17 Dec 2026 12:00:00 +0000
