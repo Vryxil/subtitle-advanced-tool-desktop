@@ -47,7 +47,7 @@ profiles or menus; profiles that mention them are rejected).
 yay -S python-pysubs2          # or any AUR helper / manual makepkg of the AUR package
 
 # 2. build & install this package (installs pyside6, ffmpeg, mkvtoolnix-cli from the repos)
-git clone <this repository> && cd subtitle-advanced-tool-desktop
+git clone https://github.com/Vryxil/subtitle-advanced-tool-desktop.git && cd subtitle-advanced-tool-desktop
 ./packaging/arch/build.sh      # creates the source tarball, then runs  makepkg -sfi
 ```
 
