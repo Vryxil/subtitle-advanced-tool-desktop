@@ -12,7 +12,17 @@ The main use case is **anime subtitle preparation and fansub maintenance**: extr
 
 ## Screenshots
 
-No screenshots are shipped. The project was developed in an environment without PySide6 or a display, so the GUI could not be rendered there (see [docs/TESTING.md](docs/TESTING.md) for exactly what was and was not verified). Run the app once and add your own images under `docs/screenshots/`.
+### Dashboard
+![Application dashboard](docs/screenshots/dashboard.png)
+
+### Subtitle extraction
+![Subtitle extraction](docs/screenshots/extraction.png)
+
+### Subtitle processing and fansub cleanup
+![Subtitle processing](docs/screenshots/processing.png)
+
+### Job queue
+![Job queue](docs/screenshots/queue.png)
 
 ## Features
 
