@@ -30,7 +30,7 @@ src/subtitle_advanced_tool/
 ├── resources/icons/            SVG icons (currentColor, recoloured at runtime)
 └── resources/styles/           QSS split by area (@tokens substituted by ui/theme.py)
 tests/                          unittest suite + test doubles (tests/fakes)
-packaging/                      .desktop launcher, Arch PKGBUILD and build script
+packaging/                      .desktop launcher; arch/ (PKGBUILD), deb/ (debian/), rpm/ (.spec), common/ (shared helpers)
 legacy/                         the original Bash tool, untouched
 ```
 
