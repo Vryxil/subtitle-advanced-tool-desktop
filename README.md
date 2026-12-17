@@ -64,7 +64,7 @@ The application is pure Python on top of Qt 6 (PySide6). Every package uses the 
 | Fedora | `.rpm` | `packaging/rpm/build.sh` | Fedora 44, Fedora 45 |
 | Anything else | from source | — | see [docs/INSTALL.md](docs/INSTALL.md) |
 
-The `.deb` and `.rpm` files are built from this repository; they are not attached to a release yet ([docs/RELEASING.md](docs/RELEASING.md) explains how releases are produced). Distributions or releases not listed above have not been tested; Ubuntu 24.04 and Debian 12 cannot use the `.deb` (their repositories lack PySide6 and pysubs2).
+The `.deb` and `.rpm` files are built from this repository and attached to the [v2.0.0 release](https://github.com/Vryxil/subtitle-advanced-tool-desktop/releases/tag/v2.0.0) (a `.deb` for Debian 13 / Ubuntu 26.04, and the application and `python3-pysubs2` RPMs for Fedora 45; install steps in [docs/INSTALL.md](docs/INSTALL.md)). They are unsigned, and there are no RPMs for other Fedora releases yet ([docs/RELEASING.md](docs/RELEASING.md) explains how releases are produced). Distributions or releases not listed above have not been tested; Ubuntu 24.04 and Debian 12 cannot use the `.deb` (their repositories lack PySide6 and pysubs2).
 
 ### Arch Linux
 
