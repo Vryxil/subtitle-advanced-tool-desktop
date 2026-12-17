@@ -1,0 +1,35 @@
+Source: subtitle-advanced-tool
+Section: video
+Priority: optional
+Maintainer: Vryxil <vryxil@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools (>= 77),
+ python3-wheel,
+Standards-Version: 4.7.0
+Homepage: https://github.com/Vryxil/subtitle-advanced-tool
+Rules-Requires-Root: no
+
+Package: subtitle-advanced-tool
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-pyside6.qtcore,
+ python3-pyside6.qtgui,
+ python3-pyside6.qtsvg,
+ python3-pyside6.qtwidgets,
+ python3-pysubs2 (>= 1.8.0),
+ ffmpeg,
+ mkvtoolnix,
+Description: Qt desktop tool to extract, convert and clean subtitles
+ Subtitle Advanced Tool is a graphical (Qt 6 / PySide6) application to
+ extract subtitle tracks from MKV files, convert SRT/VTT/SSA files to ASS,
+ and clean and standardize ASS/SSA subtitles, with batch processing, a job
+ queue and saved profiles. It is aimed at anime and fansub workflows.
+ .
+ Original files are never modified or deleted; results are always written
+ as new files. Streams are copied with ffmpeg, never re-encoded.
