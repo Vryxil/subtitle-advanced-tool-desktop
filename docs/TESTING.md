@@ -37,3 +37,57 @@ Run everything: `python -m unittest discover -s tests` (no network, no display n
 
 The GUI flow tests are skipped automatically when real PySide6 is present (they drive the double);
 use the real-Qt smoke test instead.
+
+## Linux packages (.deb / .rpm) — what was verified and what was not
+
+Packaging was exercised in **clean root filesystems of each target distribution** (an Ubuntu 26.04
+and a Debian 13 root created with `debootstrap`, and the official Fedora 44 and 45 container base images
+unpacked into a chroot), always with the distribution's real PySide6, pysubs2, ffmpeg and mkvmerge. The
+sandbox is a chroot on an Ubuntu 24.04 host: it has no systemd, no display and no desktop environment.
+
+| Check | Ubuntu 26.04 | Debian 13 | Fedora 45 | Fedora 44 |
+|---|---|---|---|---|
+| Package builds from the repository checkout | yes (`.deb`) | yes (`.deb`) | yes (`.rpm`, plus pysubs2 `.rpm`) | yes (same) |
+| Linter on the result | `lintian --pedantic`: no findings | `lintian --pedantic`: no findings | `rpmlint`: only spelling false positives (`fansub`, `ffmpeg`, `srt`…), `invalid-url Source0` (local tarball), no man page for `pysubs2` | same |
+| Reproducible (two builds, same SHA-256) | yes | not repeated | yes | not repeated |
+| Installs in a clean system, dependencies resolved from the distribution | yes | yes | yes (with the pysubs2 RPM) | yes (with the pysubs2 RPM) |
+| Application RPM alone (without pysubs2) | — | — | refused: `nothing provides python3dist(pysubs2) >= 1.8` | not run |
+| `.desktop`, SVG icon, licence, man page installed | yes | files checked in the package | yes (man page needs docs enabled: the container image sets `tsflags=nodocs`) | not individually checked |
+| `rpm -V` after install | — | — | clean | not run |
+| `--version`, `--check-deps` (all OK) | yes | yes | yes | yes |
+| Application starts (`QT_QPA_PLATFORM=offscreen`, kept running 6–8 s, created its log and profiles) | yes | yes | yes | yes |
+| Full unit-test suite against the real libraries | 104 tests OK, 2 skipped | 104 OK, 2 skipped | 104 OK, 2 skipped | 104 OK, 2 skipped |
+| Remove / uninstall leaves nothing behind | yes (also `purge`) | not run | yes | yes |
+
+The 2 skipped modules are `test_gui_flows.py` and `test_gui_redesign.py`, which are written for the PySide6
+test double and skip themselves when real PySide6 is present; `test_gui_smoke_real_qt.py` (real Qt)
+passed. These runs therefore cover part of what the sections above list as unverified (real PySide6, real
+pysubs2, real mkvmerge, the real-Qt smoke test) on these four systems; they do not cover visual quality. The
+versions seen were PySide6 6.8.2 (Debian 13), 6.10.2 (Ubuntu 26.04),
+6.11.3 (Fedora 44), 6.12.1 (Fedora 45), pysubs2 1.8.0 everywhere.
+
+Also checked:
+
+* A `.deb` built on Debian 13 installs and starts on Ubuntu 26.04 (same file list as the one built there).
+* `apt-get install -s` of the `.deb` on Ubuntu 24.04 fails: `python3-pysubs2` and `python3-pyside6.*` are
+  "not installable". The package indexes of Debian 12 have neither of them either, and the setuptools of
+  both is older than the 77 that `pyproject.toml` needs.
+* pysubs2 and PySide6 package availability was read from the repository metadata of Ubuntu 24.04/25.04/
+  25.10/26.04, Debian 12/13 and the testing/unstable suites and Fedora 44/45 (+updates) and EPEL 10 on 17 December 2026:
+  `python3-pysubs2` is in Debian 13+ and Ubuntu 25.04+, and in **none** of the Fedora 44/45 or EPEL 10
+  repositories that were read.
+* `pip install .` into a virtual environment (Python 3.13, Ubuntu 24.04 host) installs from PyPI and starts,
+  once the system's basic graphics libraries (`libegl1`, …) are present; `python -m build --wheel` builds.
+
+**Not verified**
+
+* A real desktop session: no X11/Wayland run, no click-through of the GUI, no check that the application menu
+  entry and icon show up in GNOME/KDE. The `.desktop` file passes `desktop-file-validate` (one hint:
+  more than one main category in `Categories`, pre-existing) but was not seen in a menu.
+* **Arch Linux was not rebuilt**: no Arch environment was available. `packaging/arch/` is unchanged
+  (byte for byte), but a `makepkg` run after this change still needs to be done by hand.
+* Other releases (Ubuntu 25.04/25.10/24.04, Debian 12, Fedora ≤ 43 or ≥ 46), `aarch64`, RHEL / Rocky
+  Linux / AlmaLinux, openSUSE. EPEL 10 lacks `mkvtoolnix` and pysubs2, and the BaseOS side was not looked at.
+* Package signatures (the packages are unsigned) and installation via a package repository.
+* The pysubs2 companion SHA-256 was checked against the digest PyPI publishes, not against an independent
+  second source.

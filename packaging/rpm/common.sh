@@ -21,7 +21,7 @@ rpm_build() {
         "$@" || {
             echo >&2
             echo "rpmbuild failed. If build dependencies are missing, install them with:" >&2
-            echo "    sudo dnf builddep $spec        (or: sudo dnf install python3-devel pyproject-rpm-macros desktop-file-utils)" >&2
+            echo "    sudo dnf install rpm-build python3-devel pyproject-rpm-macros desktop-file-utils python3-setuptools python3-wheel" >&2
             exit 1
         }
 }
