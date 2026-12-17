@@ -1,0 +1,44 @@
+# Maintainer: Vryxil
+
+pkgname=subtitle-advanced-tool-bin
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Prebuilt Qt6 desktop application for subtitle management"
+arch=('any')
+url="https://github.com/Vryxil/subtitle-advanced-tool-desktop"
+license=('MIT')
+
+depends=(
+    'python'
+    'pyside6'
+    'ffmpeg'
+    'mkvtoolnix-cli'
+    'python-pysubs2'
+)
+
+makedepends=('libarchive')
+
+provides=('subtitle-advanced-tool')
+conflicts=('subtitle-advanced-tool')
+
+install="${pkgname}.install"
+
+_asset="subtitle-advanced-tool-${pkgver}-1-any.pkg.tar.zst"
+
+source=(
+    "${_asset}::https://github.com/Vryxil/subtitle-advanced-tool-desktop/releases/download/v${pkgver}/${_asset}"
+)
+
+sha256sums=(
+    'e18ee392d43c1826d6dba793ff09a651fc5e239a596bd4107dcc1ee4bcb22b0a'
+)
+
+package() {
+    bsdtar -xpf "${srcdir}/${_asset}" \
+        -C "${pkgdir}" \
+        --no-same-owner \
+        --exclude='.PKGINFO' \
+        --exclude='.BUILDINFO' \
+        --exclude='.MTREE' \
+        --exclude='.INSTALL'
+}
