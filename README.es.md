@@ -12,7 +12,17 @@ El caso de uso principal es la **preparación de subtítulos de anime y el mante
 
 ## Capturas de pantalla
 
-Todavía no se incluyen capturas. El proyecto se desarrolló en un entorno sin PySide6 ni pantalla disponible, por lo que no se pudo ejecutar la interfaz gráfica allí (consultá [docs/TESTING.md](docs/TESTING.md) para ver qué se verificó y qué no). Ejecutá la aplicación y agregá tus propias imágenes en `docs/screenshots/`.
+### Pantalla principal
+![Pantalla principal](docs/screenshots/dashboard.png)
+
+### Extracción de subtítulos
+![Extracción de subtítulos](docs/screenshots/extraction.png)
+
+### Procesamiento y limpieza de fansubs
+![Procesamiento de subtítulos](docs/screenshots/processing.png)
+
+### Cola de trabajos
+![Cola de trabajos](docs/screenshots/queue.png)
 
 ## Funciones
 
