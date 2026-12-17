@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Multimedia :: Video",
 ]
-# On Arch Linux these come from system packages (see packaging/arch/PKGBUILD).
+# The distribution packages use system packages instead (see packaging/arch, packaging/deb, packaging/rpm).
 dependencies = ["PySide6", "pysubs2>=1.8.0"]
 
 [project.urls]

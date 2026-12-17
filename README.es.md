@@ -6,7 +6,7 @@ Probá Subtitle Advanced Tool directamente desde tu navegador:
 
 # Subtitle Advanced Tool — Desktop
 
-Aplicación de escritorio **Qt 6 / PySide6 para Arch Linux**, enfocada en **subtítulos de anime y flujos de limpieza de fansubs**. Está pensada para extraer pistas de subtítulos de releases de anime en MKV, limpiar y estandarizar estilos ASS/SSA y procesar lotes de subtítulos de forma consistente. También admite archivos SRT y VTT para conversión y limpieza.
+Aplicación de escritorio **Qt 6 / PySide6 para Linux** (paquetes para Arch Linux, Debian/Ubuntu y Fedora), enfocada en **subtítulos de anime y flujos de limpieza de fansubs**. Está pensada para extraer pistas de subtítulos de releases de anime en MKV, limpiar y estandarizar estilos ASS/SSA y procesar lotes de subtítulos de forma consistente. También admite archivos SRT y VTT para conversión y limpieza.
 
 Es la versión gráfica de la herramienta original en Bash (`legacy/`, sin modificar) y conserva sus operaciones de procesamiento de subtítulos.
 
@@ -53,7 +53,20 @@ El caso de uso principal es la **preparación de subtítulos de anime y el mante
 
 *S-fix* y *Fix Punctuation* **no forman parte de esta aplicación** (no aparecen en la interfaz, lotes, perfiles ni menús; los perfiles que las mencionen son rechazados).
 
-## Instalación (Arch Linux)
+## Instalación
+
+La aplicación es Python puro sobre Qt 6 (PySide6). Todos los paquetes usan el PySide6, ffmpeg y MKVToolnix de la propia distribución; no se incluye nada y no se genera ningún binario independiente. Los nombres de los paquetes **no** son iguales en todas las distribuciones: mirá la tabla de abajo.
+
+| Distribución | Formato | Script de construcción | Verificado en |
+|---|---|---|---|
+| Arch Linux | `.pkg.tar.zst` | `packaging/arch/build.sh` | empaquetado existente, sin cambios |
+| Debian / Ubuntu | `.deb` | `packaging/deb/build.sh` | Debian 13, Ubuntu 26.04 LTS |
+| Fedora | `.rpm` | `packaging/rpm/build.sh` | Fedora 44, Fedora 45 |
+| Cualquier otra | desde el código fuente | — | ver [docs/INSTALL.md](docs/INSTALL.md) |
+
+Los archivos `.deb` y `.rpm` se construyen desde este repositorio; todavía no están adjuntos a ningún release ([docs/RELEASING.md](docs/RELEASING.md) explica cómo se generan los assets de un release). Las distribuciones o versiones que no figuran arriba no se probaron; Ubuntu 24.04 y Debian 12 no pueden usar el `.deb` (sus repositorios no tienen PySide6 ni pysubs2).
+
+### Arch Linux
 
 ```bash
 # 1. pysubs2 está en AUR, no en los repositorios oficiales:
@@ -64,17 +77,58 @@ git clone https://github.com/Vryxil/subtitle-advanced-tool-desktop.git && cd sub
 ./packaging/arch/build.sh      # crea el tarball de fuentes y ejecuta makepkg -sfi
 ```
 
-Detalles, pasos manuales con `makepkg`, desinstalación y ejecución desde el código fuente: [docs/INSTALL.md](docs/INSTALL.md).
+`packaging/arch/PKGBUILD-bin` es la receta de un paquete estilo AUR que reempaqueta el `.pkg.tar.zst` del release; este repositorio no puede saber si está publicado actualmente en AUR.
 
-| Dependencia | Paquete de Arch | Uso |
-|---|---|---|
-| Python ≥ 3.10 | `python` | ejecución |
-| PySide6 (Qt 6) | `pyside6` | interfaz gráfica |
-| ffmpeg | `ffmpeg` | copia de streams y conversión a ASS |
-| mkvmerge | `mkvtoolnix-cli` | lectura de pistas MKV (`mkvmerge -J`) |
-| pysubs2 ≥ 1.8 | `python-pysubs2` **(AUR)** | motor ASS (purificación / estilos / SDH) |
+### Debian / Ubuntu (`.deb`)
 
-`subtitle-advanced-tool --check-deps` muestra las dependencias instaladas; la misma tabla está en *Ajustes*.
+```bash
+git clone https://github.com/Vryxil/subtitle-advanced-tool-desktop.git && cd subtitle-advanced-tool-desktop
+sudo apt install build-essential debhelper dh-python pybuild-plugin-pyproject python3-all python3-setuptools python3-wheel
+packaging/deb/build.sh
+sudo apt install ./packaging/deb/build/subtitle-advanced-tool_2.0.0-1_all.deb   # apt instala las dependencias
+```
+
+Si ya tenés el `.deb`, alcanza con el último comando. Para desinstalar: `sudo apt remove subtitle-advanced-tool`. Detalles: [packaging/deb/README.md](packaging/deb/README.md).
+
+### Fedora (`.rpm`)
+
+`pysubs2` **no** está en los repositorios de Fedora, así que el repositorio también lo construye como un pequeño RPM complementario (versión original de PyPI, descargada desde una URL fija y rechazada si su SHA-256 no coincide):
+
+```bash
+git clone https://github.com/Vryxil/subtitle-advanced-tool-desktop.git && cd subtitle-advanced-tool-desktop
+sudo dnf install rpm-build python3-devel pyproject-rpm-macros desktop-file-utils python3-setuptools python3-wheel
+packaging/rpm/build-pysubs2.sh      # python3-pysubs2
+packaging/rpm/build.sh              # subtitle-advanced-tool
+sudo dnf install packaging/rpm/build/python-pysubs2/RPMS/noarch/python3-pysubs2-*.noarch.rpm \
+                 packaging/rpm/build/subtitle-advanced-tool/RPMS/noarch/subtitle-advanced-tool-*.noarch.rpm
+```
+
+Para desinstalar: `sudo dnf remove subtitle-advanced-tool`. El paquete complementario `python3-pysubs2` queda instalado; si ningún otro programa lo necesita, también podés quitarlo con `sudo dnf remove python3-pysubs2`. Los RPM se construyen por cada versión de Fedora. RHEL, Rocky Linux, AlmaLinux y openSUSE **no** se probaron. Detalles: [packaging/rpm/README.md](packaging/rpm/README.md).
+
+### Desde el código fuente
+
+Requisitos: Python ≥ 3.10, PySide6, pysubs2 ≥ 1.8, y `ffmpeg` y `mkvmerge` en el `PATH`.
+
+```bash
+# instalá las dependencias desde tu distribución (tabla de abajo) y luego:
+PYTHONPATH=src python3 -m subtitle_advanced_tool            # ejecutar desde el árbol de fuentes
+# o, si la distribución no tiene paquetes de PySide6/pysubs2, en un entorno virtual (PyPI):
+python3 -m venv .venv && .venv/bin/pip install . && .venv/bin/subtitle-advanced-tool
+```
+
+Detalles, desinstalación y opciones desde el código fuente: [docs/INSTALL.md](docs/INSTALL.md).
+
+### Dependencias
+
+| Dependencia | Arch Linux | Debian 13 / Ubuntu 26.04 | Fedora 44 / 45 | Uso |
+|---|---|---|---|---|
+| Python ≥ 3.10 | `python` | `python3` | `python3` | ejecución |
+| PySide6 (Qt 6) | `pyside6` | `python3-pyside6.qtcore` `.qtgui` `.qtwidgets` `.qtsvg` | `python3-pyside6` | interfaz gráfica |
+| ffmpeg | `ffmpeg` | `ffmpeg` | `ffmpeg-free` (o `ffmpeg` de RPM Fusion) | copia de streams y conversión a ASS |
+| mkvmerge | `mkvtoolnix-cli` | `mkvtoolnix` | `mkvtoolnix` | lectura de pistas MKV (`mkvmerge -J`) |
+| pysubs2 ≥ 1.8 | `python-pysubs2` **(AUR)** | `python3-pysubs2` | **no está en los repositorios** (RPM complementario de arriba) | motor ASS (purificación / estilos / SDH) |
+
+`subtitle-advanced-tool --check-deps` muestra las dependencias instaladas; la misma tabla está en *Ajustes*. Ambos muestran el nombre del paquete de **Arch** en la sugerencia de instalación, sea cual sea tu distribución; usá la tabla de arriba.
 
 ## Uso
 
@@ -102,6 +156,8 @@ Iniciá **Subtitle Advanced Tool** desde el menú de aplicaciones o ejecutá `su
 |---|---|
 | Diálogo “Falta una dependencia” | Instalá el paquete indicado (ver tabla); *Ajustes → Dependencias → Comprobar de nuevo*. |
 | `python-pysubs2` no aparece con `makepkg -s` | Está solo en AUR: instalalo primero (paso 1). |
+| `nothing provides python3dist(pysubs2)` en `dnf` | Fedora no incluye pysubs2: construí e instalá el RPM de `packaging/rpm/build-pysubs2.sh` junto con el de la aplicación (ver *Fedora*). |
+| `apt` dice que `python3-pyside6.qtcore` / `python3-pysubs2` “no se puede instalar” | Ubuntu 24.04 y Debian 12 no tienen esos paquetes; usá la opción *Desde el código fuente* con un entorno virtual. |
 | Falla un trabajo | En *Cola de trabajos*, seleccioná la tarea para ver el error, los pasos y la salida de ffmpeg/mkvmerge; revisá *Ajustes → Ver registro*. Archivo: `~/.local/state/subtitle-advanced-tool/subtitle-advanced-tool.log`. |
 | “Subtítulo basado en imágenes (PGS/VobSub)” | Se pueden extraer `.sup/.sub`, pero no convertir ni limpiar porque son imágenes. |
 | “La limpieza no dejó líneas de subtítulos” | Los pasos elegidos eliminaron todo el contenido; no se escribe ningún archivo y el original queda intacto. |
@@ -125,6 +181,8 @@ python -m unittest discover -s tests          # suite completa (sin pantalla ni 
 QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p "test_gui_smoke_real_qt.py" -v   # Qt real
 PYTHONPATH=src python -m subtitle_advanced_tool   # ejecutar desde el código fuente (requiere PySide6 y pysubs2)
 ```
+
+Construcción de los paquetes de distribución: [packaging/README.md](packaging/README.md) (Arch, `.deb`, `.rpm`); generación de los assets de un release: [docs/RELEASING.md](docs/RELEASING.md).
 
 Arquitectura, módulos y decisiones de diseño: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Auditoría de la herramienta original: [docs/AUDIT.md](docs/AUDIT.md). Qué demuestran las pruebas y qué no: [docs/TESTING.md](docs/TESTING.md).
 

@@ -60,8 +60,16 @@ Thumbs.db
 # Build artifacts
 *.spec
 *.AppImage
+# ...except the RPM spec file of this project
+!packaging/rpm/**/*.spec
 
 # Test artifacts
 test-output/
 coverage.xml
 
+
+# Linux package build output (packaging/deb, packaging/rpm); the Arch build keeps its own layout
+packaging/deb/build/
+packaging/rpm/build/
+*.deb
+*.rpm
