@@ -1,0 +1,51 @@
+# Maintainer: Vryxil
+#
+# Build from this repository:   ./packaging/arch/build.sh        (creates the source
+# tarball next to this file and runs `makepkg -si`)
+#
+# NOTE: `python-pysubs2` is not in the official repositories; it is in the AUR.
+# Install it first (e.g. `yay -S python-pysubs2`, or build its AUR PKGBUILD with
+# makepkg), otherwise `makepkg -s` cannot resolve that dependency.
+
+pkgname=subtitle-advanced-tool
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Desktop app (Qt/PySide6) to extract, convert, clean and standardize subtitles from MKV and subtitle files"
+arch=('any')
+url="https://github.com/Vryxil/subtitle-advanced-tool"
+license=('MIT')
+depends=(
+  'python'
+  'pyside6'
+  'ffmpeg'
+  'mkvtoolnix-cli'
+  'python-pysubs2'   # AUR
+)
+makedepends=(
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+)
+# No check(): the test-suite is meant to be run by hand (see docs/TESTING.md); the GUI
+# tests need a display or QT_QPA_PLATFORM=offscreen.
+# Source tarball created by packaging/arch/build.sh (or: git archive, see README).
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')   # local tarball; replace with the real checksum when publishing
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  install -Dm644 packaging/subtitle-advanced-tool.desktop \
+    "$pkgdir/usr/share/applications/subtitle-advanced-tool.desktop"
+  install -Dm644 src/subtitle_advanced_tool/resources/icons/subtitle-advanced-tool.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/subtitle-advanced-tool.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

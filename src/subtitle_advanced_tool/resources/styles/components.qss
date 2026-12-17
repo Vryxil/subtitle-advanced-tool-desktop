@@ -1,0 +1,58 @@
+/* ===== cards, drop zones, pipeline, toasts, activity bar ===== */
+QFrame#Card { background: @surface; border: 1px solid @border; border-radius: @r_lg; }
+QFrame#CardFlat { background: @surface; border: 1px solid @border; border-radius: @r_md; }
+QPushButton#QuickCard { background: @surface; border: 1px solid @border; border-radius: @r_lg; text-align: left; padding: 0; }
+QPushButton#QuickCard:hover { border: 1px solid @accent_line; background: @surface2; }
+QPushButton#QuickCard:focus { border: 1px solid @violet; }
+QLabel#CardTitle { font-size: @fs_lg; font-weight: 600; }
+QLabel#IconBubble { background: @accent_soft; border-radius: @r_md; padding: 8px; }
+
+QFrame#DropZone, QFrame#DropArea { background: @surface; border: 1px dashed @border_strong; border-radius: @r_lg; }
+QFrame#DropZone[dragging="true"], QFrame#DropArea[dragging="true"] { border: 1px dashed @violet; background: @accent_soft; }
+QLabel#DropTitle { font-size: @fs_lg; font-weight: 600; }
+
+QFrame#StatTile { background: @surface; border: 1px solid @border; border-radius: @r_md; }
+QLabel#StatValue { font-size: @fs_xxl; font-weight: 700; }
+
+/* collapsible "advanced options" */
+QFrame#Collapsible { background: @surface; border: 1px solid @border; border-radius: @r_md; }
+QPushButton#CollapsibleHeader { background: transparent; border: none; text-align: left; padding: 12px 14px; font-weight: 600; color: @text; border-radius: @r_md; }
+QPushButton#CollapsibleHeader:hover { background: @surface2; }
+QLabel#CollapsibleSummary { color: @muted; font-size: @fs_sm; padding-right: 14px; }
+
+/* pipeline editor */
+QFrame#StepCard { background: @surface2; border: 1px solid @border; border-radius: @r_md; }
+QFrame#StepCard:hover { border-color: @border_strong; }
+QLabel#StepIndex { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 @violet, stop:1 @blue); color: @on_accent; border-radius: 11px; font-weight: 700; font-size: @fs_sm; }
+QLabel#StepName { font-weight: 600; }
+QPushButton#Chip { background: @surface; border: 1px dashed @border_strong; border-radius: 15px; padding: 6px 14px; color: @text2; }
+QPushButton#Chip:hover { border: 1px solid @violet; color: @text; background: @accent_soft; }
+QPushButton#Chip:disabled { color: @muted; border-color: @border; }
+QLabel#PipelineEmpty { color: @muted; padding: 14px; border: 1px dashed @border; border-radius: @r_md; }
+
+/* toasts */
+QFrame#Toast { background: @surface3; border: 1px solid @border_strong; border-radius: @r_md; }
+QFrame#Toast[kind="success"] { border-left: 3px solid @success; }
+QFrame#Toast[kind="error"] { border-left: 3px solid @danger; }
+QFrame#Toast[kind="info"] { border-left: 3px solid @blue; }
+QFrame#Toast[kind="warning"] { border-left: 3px solid @warning; }
+QLabel#ToastTitle { font-weight: 600; }
+
+/* activity bar (bottom) */
+QFrame#ActivityBar { background: @bg1; border-top: 1px solid @border; }
+QFrame#ActivityLog { background: @bg1; border-top: 1px solid @border; }
+QLabel#StatusDot { border-radius: 4px; min-width: 8px; max-width: 8px; min-height: 8px; max-height: 8px; background: @muted; }
+QLabel#StatusDot[state="busy"] { background: @violet; }
+QLabel#StatusDot[state="ok"] { background: @success; }
+QLabel#StatusDot[state="error"] { background: @danger; }
+
+/* status pills */
+QLabel#Pill { border-radius: 9px; padding: 2px 10px; font-size: @fs_xs; font-weight: 600; background: @surface3; color: @text2; }
+QLabel#Pill[tone="success"] { background: @success_soft; color: @success; }
+QLabel#Pill[tone="danger"] { background: @danger_soft; color: @danger; }
+QLabel#Pill[tone="busy"] { background: @accent_soft; color: @violet_h; }
+QLabel#Pill[tone="warning"] { background: @warning_soft; color: @warning; }
+
+QLabel#EmptyTitle { font-size: @fs_lg; font-weight: 600; }
+QLabel#Banner { background: @warning_soft; border: 1px solid @warning; border-radius: @r_md; }
+QSplitter::handle { background: transparent; }

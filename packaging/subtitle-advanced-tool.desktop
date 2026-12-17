@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Subtitle Advanced Tool
+GenericName=Subtitle extractor and cleaner
+GenericName[es]=Extractor y limpiador de subtítulos
+Comment=Extract, convert, clean and standardize subtitles
+Comment[es]=Extrae, convierte, limpia y estandariza subtítulos
+Exec=subtitle-advanced-tool %F
+Icon=subtitle-advanced-tool
+Terminal=false
+Categories=AudioVideo;Video;Utility;Qt;
+MimeType=video/x-matroska;application/x-subrip;text/x-ssa;text/vtt;
+Keywords=subtitles;subtitulos;subtítulos;mkv;ass;srt;ffmpeg;
+StartupWMClass=subtitle-advanced-tool

@@ -1,0 +1,9 @@
+include LICENSE README.md requirements.txt
+recursive-include src/subtitle_advanced_tool/localization *.json
+recursive-include src/subtitle_advanced_tool/resources/icons *.svg
+recursive-include src/subtitle_advanced_tool/resources/styles *.qss
+recursive-include packaging *
+recursive-include docs *
+recursive-include legacy *
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod]

@@ -1,0 +1,17 @@
+/* ===== lists and tables ===== */
+QListWidget, QTableWidget {
+    background: @surface; border: 1px solid @border; border-radius: @r_md;
+    gridline-color: transparent; alternate-background-color: @surface;
+    selection-background-color: @accent_soft; selection-color: @text;
+}
+QListWidget::item { padding: 8px 10px; border-radius: @r_sm; margin: 1px 4px; }
+QListWidget::item:hover { background: @surface2; }
+QListWidget::item:selected { background: @accent_soft; color: @text; }
+QTableWidget::item { padding: 6px 10px; border-bottom: 1px solid @border; }
+QTableWidget::item:selected { background: @accent_soft; color: @text; }
+QHeaderView { background: transparent; }
+QHeaderView::section {
+    background: @surface; color: @muted; border: none; border-bottom: 1px solid @border;
+    padding: 8px 10px; font-size: @fs_sm; font-weight: 600;
+}
+QTableCornerButton::section { background: @surface; border: none; }
