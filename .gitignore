@@ -1,0 +1,67 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+.directory
+.Trash-*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.orig
+*.cache
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Build artifacts
+*.spec
+*.AppImage
+
+# Test artifacts
+test-output/
+coverage.xml
+

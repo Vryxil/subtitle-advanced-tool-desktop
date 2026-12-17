@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitle-advanced-tool"
+version = "2.0.0"
+description = "Desktop application to extract, convert, clean and standardize subtitles (PySide6)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Vryxil" }]
+keywords = ["subtitles", "mkv", "ass", "srt", "ffmpeg", "mkvtoolnix", "pyside6"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+# On Arch Linux these come from system packages (see packaging/arch/PKGBUILD).
+dependencies = ["PySide6", "pysubs2>=1.8.0"]
+
+[project.urls]
+Homepage = "https://github.com/Vryxil/subtitle-advanced-tool"
+
+[project.gui-scripts]
+subtitle-advanced-tool = "subtitle_advanced_tool.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+subtitle_advanced_tool = ["localization/*.json", "resources/icons/*.svg", "resources/styles/*.qss"]

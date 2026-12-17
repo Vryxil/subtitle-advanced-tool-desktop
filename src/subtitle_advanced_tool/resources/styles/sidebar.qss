@@ -1,0 +1,16 @@
+/* ===== sidebar ===== */
+QFrame#Sidebar { background: @bg1; border: none; border-right: 1px solid @border; }
+QLabel#BrandName { font-size: @fs_lg; font-weight: 700; }
+QLabel#BrandTag { color: @muted; font-size: @fs_xs; }
+QLabel#SectionLabel { color: @muted; font-size: @fs_xs; font-weight: 600; padding: 14px 12px 4px 12px; }
+
+QPushButton#NavButton {
+    background: transparent; border: 1px solid transparent; border-radius: @r_md;
+    text-align: left; padding: 9px 12px; color: @text2; font-weight: 500;
+}
+QPushButton#NavButton:hover { background: @surface2; color: @text; }
+QPushButton#NavButton[active="true"] { background: @accent_soft; color: @text; border: 1px solid @accent_line; }
+QPushButton#NavButton[collapsed="true"] { text-align: center; padding: 9px 0; }
+QLabel#NavBadge { background: @violet; color: @on_accent; border-radius: 9px; padding: 1px 7px; font-size: @fs_xs; font-weight: 700; }
+QPushButton#SidebarToggle { background: transparent; border: none; color: @muted; padding: 6px; border-radius: @r_sm; }
+QPushButton#SidebarToggle:hover { background: @surface2; color: @text; }

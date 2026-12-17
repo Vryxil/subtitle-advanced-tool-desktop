@@ -1,0 +1,22 @@
+/* ===== base: window, typography, labels ===== */
+* { font-family: "@font"; font-size: @fs_md; outline: 0; }
+QMainWindow, QDialog { background: @bg0; color: @text; }
+QWidget#Page, QWidget#PageBody, QScrollArea#PageScroll { background: transparent; }
+QWidget { color: @text; }
+QToolTip { background: @surface3; color: @text; border: 1px solid @border_strong; border-radius: @r_sm; padding: 4px 8px; }
+
+QLabel { background: transparent; }
+QLabel#Title { font-size: @fs_xl; font-weight: 700; color: @text; }
+QLabel#H2 { font-size: @fs_lg; font-weight: 600; color: @text; }
+QLabel#Subtitle { color: @text2; font-size: @fs_md; }
+QLabel#Muted { color: @muted; }
+QLabel#Ok { color: @success; } QLabel#Bad { color: @danger; } QLabel#Warn { color: @warning; }
+QLabel#Eyebrow { color: @muted; font-size: @fs_xs; font-weight: 600; }
+
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: @border_strong; border-radius: 4px; min-height: 28px; }
+QScrollBar::handle:vertical:hover { background: @muted; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: @border_strong; border-radius: 4px; min-width: 28px; }
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { width: 0; height: 0; background: transparent; }
+QStatusBar { background: @bg1; border-top: 1px solid @border; color: @muted; }
