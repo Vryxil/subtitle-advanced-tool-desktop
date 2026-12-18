@@ -146,15 +146,12 @@ import re
 lines = [line.strip() for line in sys.stdin if line.strip()]
 
 def sort_key(s):
-    # Divide el string en partes de texto y números
     parts = re.split(r"(\d+)", s)
     res = []
     for p in parts:
         if p.isdigit():
-            # Convierte a negativo para ordenar de mayor a menor
             res.append(-int(p))
         else:
-            # Texto en minúsculas para un orden alfabético A-Z limpio
             res.append(p.lower())
     return res
 
@@ -373,10 +370,8 @@ menu_acciones_archivo() {
 
             if [ $? -eq 0 ]; then
                 echo -e "${GREEN}✔ $(msg converted_ok "$(basename "$NUEVO_ARCHIVO")")${NC}"
-                # Eliminamos el archivo original tras la conversión exitosa
                 rm "$ARCHIVO_ACTUAL"
                 echo -e "${GREEN}✔ $(msg original_deleted "$(basename "$ARCHIVO_ACTUAL")")${NC}"
-                # Actualizamos la variable para seguir trabajando con el nuevo .ass
                 ARCHIVO_ACTUAL="$NUEVO_ARCHIVO"
             else
                 echo -e "${RED}✘ $(msg convert_error)${NC}"
